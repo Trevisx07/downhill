@@ -1,0 +1,776 @@
+.race {
+  position: absolute;
+  inset: 0;
+}
+
+/* The network on top and the settings below, sharing one column. */
+.race-left {
+  position: absolute;
+  inset: var(--space-4) auto var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.controls,
+.race-board {
+  background: var(--color-slate);
+}
+
+.controls {
+  --edge: left;
+  flex: none;
+  display: grid;
+  gap: var(--space-3);
+  width: 19rem;
+  padding: var(--space-4);
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.control label,
+.grip-name {
+  font: 600 var(--text-large) / 1.2 var(--font-heading);
+}
+
+.control-value {
+  font-weight: 700;
+  font-size: var(--text-heading);
+  line-height: 1.2;
+}
+
+.control-row {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.control .help,
+.grip .help {
+  grid-column: 1 / -1;
+}
+
+.controls input {
+  --track: 0.375rem;
+  --thumb: 1.375rem;
+  flex: 1;
+  min-width: 0;
+  height: var(--touch-target);
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.controls input::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: var(--track);
+  /* Filled up to the middle of the thumb, which stays inside the ends of the track. */
+  background: linear-gradient(
+    to right,
+    var(--color-gold) calc(var(--thumb) / 2 + var(--share) * (100% - var(--thumb))),
+    var(--color-slate-line) 0
+  );
+}
+
+.controls input::-moz-range-track {
+  height: var(--track);
+  border-radius: var(--track);
+  background: var(--color-slate-line);
+}
+
+.controls input::-moz-range-progress {
+  height: var(--track);
+  border-radius: var(--track);
+  background: var(--color-gold);
+}
+
+.controls input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border: 0.25rem solid var(--color-snow);
+  border-radius: 50%;
+  background: var(--color-gold);
+  appearance: none;
+}
+
+.controls input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0.25rem solid var(--color-snow);
+  border-radius: 50%;
+  background: var(--color-gold);
+}
+
+/* In a replay the sliders only show what was done. */
+.controls input:disabled {
+  cursor: default;
+}
+
+.controls input:disabled::-webkit-slider-thumb {
+  border-color: var(--color-slate-line);
+}
+
+.controls input:disabled::-moz-range-thumb {
+  border-color: var(--color-slate-line);
+}
+
+.replay-note {
+  font: 600 var(--text-large) / 1.2 var(--font-heading);
+}
+
+/* The ring goes on the thumb, so it does not run over the words around it. */
+.controls input:focus-visible {
+  outline: none;
+}
+
+.controls input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.controls input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.grip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-slate-line);
+}
+
+.grip-state {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.grip-word {
+  font: 700 var(--text-large) / 1.2 var(--font-heading);
+}
+
+.tracks {
+  display: none;
+  width: 2.5rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: var(--grip-colour);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.grip {
+  --grip-colour: var(--color-teal);
+}
+
+.grip[data-zone='near'] {
+  --grip-colour: var(--color-gold);
+}
+
+.grip[data-zone='slipping'],
+.grip[data-zone='offMap'] {
+  --grip-colour: var(--color-magma);
+}
+
+.grip[data-zone='calm'] .tracks[data-zone='calm'],
+.grip[data-zone='near'] .tracks[data-zone='near'],
+.grip[data-zone='slipping'] .tracks[data-zone='slipping'],
+.grip[data-zone='offMap'] .tracks[data-zone='offMap'] {
+  display: block;
+}
+
+/* Zones end at 0.7 and 1 on a scale that runs to 1.6. */
+.grip-scale {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 0.7fr 0.3fr 0.6fr;
+  gap: 2px;
+  height: 0.625rem;
+  margin: var(--space-1) 0;
+}
+
+.grip-zone[data-zone='calm'] {
+  background: var(--color-teal);
+}
+
+.grip-zone[data-zone='near'] {
+  background: var(--color-gold);
+}
+
+.grip-zone[data-zone='slipping'] {
+  background: repeating-linear-gradient(
+    120deg,
+    var(--color-magma) 0 0.375rem,
+    var(--color-slate) 0.375rem 0.5rem
+  );
+}
+
+/* There is no ground to measure any more. */
+.grip[data-zone='offMap'] .grip-scale {
+  opacity: 0.35;
+}
+
+/* As wide as the scale, so moving it by a percentage moves the needle along the scale. */
+.grip-pointer {
+  position: absolute;
+  inset: -0.3125rem 0;
+}
+
+.grip-pointer::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -0.25rem;
+  width: 0.5rem;
+  border: 2px solid var(--color-slate);
+  background: var(--color-snow);
+}
+
+.race-board {
+  --edge: right;
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  width: 18rem;
+  padding: var(--space-4);
+}
+
+.race-name {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.race-name h1 {
+  font-size: var(--text-heading);
+}
+
+.race-name .marker {
+  width: 2rem;
+  height: 2rem;
+}
+
+.readout {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+}
+
+.readout-name {
+  font: 600 var(--text-large) / 1 var(--font-heading);
+}
+
+.loss {
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.step {
+  grid-column: 1 / -1;
+  color: var(--color-snow-soft);
+  font-weight: 600;
+  text-align: right;
+}
+
+.interface .standings {
+  --row: 2rem;
+  position: relative;
+  height: calc(var(--rows, 4) * var(--row));
+}
+
+.standings li,
+.final-order li {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr auto 4.75rem;
+  gap: var(--space-2);
+  align-items: center;
+  height: var(--row);
+  font: 600 1.125rem / 1 var(--font-heading);
+}
+
+.standings li {
+  position: absolute;
+  inset: 0 0 auto;
+  transform: translateY(calc(var(--place) * 100%));
+  transition: transform var(--motion-lively) var(--ease-arrive);
+}
+
+.rank {
+  color: var(--color-snow-soft);
+}
+
+.racer-status {
+  text-align: right;
+}
+
+[data-racer='player'] .racer-name,
+[data-racer='player'] .racer-status {
+  color: var(--color-gold);
+}
+
+.race-board .chart {
+  height: 7rem;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+
+.interface .tool {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+  justify-items: center;
+  padding: var(--space-2) 0;
+  border-radius: var(--radius-small);
+  background: var(--color-slate-raised);
+  font-size: var(--text-small);
+}
+
+.race-middle {
+  position: absolute;
+  inset: 0 20.5rem 0 21.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  padding-bottom: var(--space-4);
+}
+
+.banner {
+  position: absolute;
+  top: 9%;
+  display: grid;
+  place-items: center;
+}
+
+.banner-text {
+  font: 700 clamp(3rem, 6vw, 5rem) / 1 var(--font-heading);
+  text-align: center;
+  white-space: nowrap;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--color-slate);
+  animation: banner-finish var(--motion-lively) var(--ease-spring) both;
+}
+
+.banner-text[data-kind='count'] {
+  font-size: clamp(6rem, 14vw, 11rem);
+  animation-name: banner-count;
+}
+
+.banner-text[data-kind='converged'] {
+  color: var(--color-gold);
+}
+
+/* A racer that left the map tips over instead of standing up straight. */
+.banner-text[data-kind='escaped'] {
+  animation-name: banner-tip;
+}
+
+@keyframes banner-count {
+  from {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes banner-finish {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.7);
+  }
+}
+
+@keyframes banner-tip {
+  from {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+.hint {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  max-width: 30rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  background: var(--color-slate);
+  line-height: 1.35;
+  pointer-events: auto;
+  animation: hint-arrive var(--motion-calm) var(--ease-arrive);
+}
+
+.hint .icon {
+  color: var(--color-gold);
+}
+
+.hint[hidden],
+.hint [hidden],
+.aim[hidden],
+.interface .skip[hidden] {
+  display: none;
+}
+
+@keyframes hint-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+/* Says what to do while the camera sweeps and the countdown runs. */
+.aim {
+  max-width: 30rem;
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-slate);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.aim-goal {
+  font: 700 var(--text-heading) / 1.2 var(--font-heading);
+}
+
+.interface .skip {
+  min-width: 7rem;
+  background: var(--color-slate);
+}
+
+.pause {
+  width: 19rem;
+  padding: var(--space-4);
+  border: 0;
+  background: var(--color-slate);
+  color: var(--color-snow);
+}
+
+.pause[open] {
+  display: grid;
+  gap: var(--space-2);
+  animation: hint-arrive var(--motion-calm) var(--ease-arrive);
+}
+
+.pause::backdrop {
+  background: var(--color-slate);
+  opacity: 0.5;
+}
+
+.pause h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-title);
+}
+
+/* A tall phone: numbers on top, controls under the thumb, and as much map as possible between. */
+@media (orientation: portrait) {
+  .race {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .race-board,
+  .race-middle {
+    position: relative;
+    inset: auto;
+  }
+
+  .race-left {
+    display: contents;
+  }
+
+  .controls {
+    --edge: bottom;
+    grid-row: 3;
+    gap: var(--space-1);
+    width: auto;
+    padding: var(--space-2) var(--space-3) max(var(--space-3), env(safe-area-inset-bottom));
+  }
+
+  .control {
+    grid-template-columns: 6.5rem 1fr 5.25rem;
+    align-items: center;
+  }
+
+  .control label {
+    grid-row: 1;
+  }
+
+  .control-row {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .control-value {
+    grid-row: 1;
+    grid-column: 3;
+    font-size: var(--text-large);
+    text-align: right;
+  }
+
+  .control .help {
+    margin-top: -0.5rem;
+  }
+
+  .grip {
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 0 var(--space-3);
+    margin-top: var(--space-1);
+    padding-top: var(--space-2);
+  }
+
+  .grip-scale {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .grip-state {
+    grid-row: 1;
+    grid-column: 3;
+    justify-content: end;
+    min-width: 9.25rem;
+  }
+
+  .race-board {
+    --edge: top;
+    grid-row: 1;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    align-items: center;
+    width: auto;
+    padding: max(var(--space-2), env(safe-area-inset-top)) var(--space-3) var(--space-2);
+  }
+
+  /* The briefing named the level a moment ago, and height is precious here. */
+  .race-name,
+  .tool-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .loss {
+    font-size: 1.75rem;
+    text-align: left;
+  }
+
+  .step {
+    line-height: 1.1;
+    text-align: left;
+  }
+
+  .tools {
+    grid-row: 1;
+    grid-column: 2;
+    grid-template-columns: repeat(4, var(--touch-target));
+  }
+
+  .interface .tool {
+    align-content: center;
+    padding: 0;
+  }
+
+  .interface .tool kbd {
+    display: none;
+  }
+
+  .interface .standings {
+    --row: 2.75rem;
+    grid-column: 1 / -1;
+    height: var(--row);
+  }
+
+  .standings li {
+    inset: 0 auto auto 0;
+    grid-template-columns: auto 1fr;
+    gap: 0.1875rem var(--space-1);
+    align-content: center;
+    width: calc(100% / var(--rows, 4));
+    font-size: var(--text-body);
+    transform: translateX(calc(var(--place) * 100%));
+  }
+
+  /* With a shared run there are five columns. */
+  .standings:has(> :nth-child(5)) li {
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+
+  .standings .line-sample {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    height: 0.375rem;
+  }
+
+  .standings .racer-status {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .race-board .chart {
+    grid-column: 1 / -1;
+    height: 3rem;
+  }
+
+  .race-middle {
+    grid-row: 2;
+    min-height: 0;
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .banner {
+    top: var(--space-3);
+  }
+
+  .banner-text[data-kind='count'] {
+    font-size: 5.5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .race-left {
+    inset: 0 auto 0 0;
+  }
+
+  .controls {
+    flex: 1;
+  }
+
+  .race-board {
+    top: 0;
+    bottom: 0;
+  }
+
+  .controls,
+  .race-board {
+    align-content: space-between;
+    gap: 0;
+    padding: var(--space-2) var(--space-3);
+    overflow-y: auto;
+  }
+
+  .controls {
+    width: 17rem;
+    padding-left: max(var(--space-3), env(safe-area-inset-left));
+  }
+
+  .controls .help {
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .control-value {
+    font-size: var(--text-large);
+  }
+
+  .grip {
+    gap: 0 var(--space-2);
+    padding-top: var(--space-1);
+  }
+
+  .race-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .race-board {
+    right: 0;
+    width: 13.5rem;
+    padding-right: max(var(--space-3), env(safe-area-inset-right));
+  }
+
+  .loss {
+    font-size: 2rem;
+  }
+
+  .interface .standings {
+    --row: 1.625rem;
+  }
+
+  .standings li {
+    grid-template-columns: 1rem 1fr auto;
+  }
+
+  .standings .line-sample {
+    display: none;
+  }
+
+  .race-board .chart {
+    height: 5rem;
+  }
+
+  .tools {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .interface .tool {
+    grid-auto-flow: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .race-middle {
+    inset: 0 13.5rem 0 17rem;
+    padding: 0 var(--space-2) var(--space-2);
+  }
+
+  .banner {
+    top: 2%;
+  }
+
+  .banner-text {
+    font-size: 2.5rem;
+  }
+
+  .banner-text[data-kind='count'] {
+    font-size: 4rem;
+  }
+
+  .hint {
+    gap: var(--space-2);
+    font-size: var(--text-small);
+  }
+
+  .hint .icon {
+    display: none;
+  }
+
+  .aim {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-small);
+  }
+
+  .aim-goal {
+    font-size: var(--text-large);
+  }
+}

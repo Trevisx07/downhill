@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+.eslintcache
+.vercel/
+coverage/
+tmp/
+*.log
+*.local
+*.tsbuildinfo
+.env*
+.DS_Store

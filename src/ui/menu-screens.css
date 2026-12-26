@@ -1,0 +1,404 @@
+/* On wide screens the text stands on the left. On tall ones it sits at the bottom. */
+.title-block,
+.levels-block,
+.briefing-block {
+  --edge: left;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.title-block {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 34rem;
+  padding: var(--space-6);
+}
+
+/* The sound switch keeps its width when its word changes. */
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.title-actions .sound-switch {
+  min-width: 9.5rem;
+}
+
+/* Outlined like the trails on the map, because the ground moves behind it. */
+.title h1 {
+  margin-left: -0.04em;
+  font-size: var(--text-display);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.09em var(--color-slate);
+}
+
+.title p {
+  max-width: 27rem;
+  padding: var(--space-3);
+  background: var(--color-slate);
+  font-size: var(--text-large);
+  line-height: 1.4;
+}
+
+.title .sign-button {
+  min-width: 13rem;
+  min-height: 4.5rem;
+  font-size: var(--text-title);
+}
+
+.levels-block {
+  width: 34rem;
+  max-height: 100%;
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+}
+
+.levels h1 {
+  width: fit-content;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-slate);
+  font-size: var(--text-title);
+}
+
+.levels .back {
+  margin-bottom: var(--space-3);
+  padding: 0 var(--space-3);
+  background: var(--color-slate);
+}
+
+/* The post runs behind the boards, down out of the page. */
+.interface .post {
+  position: relative;
+  display: grid;
+  gap: 0.625rem;
+  margin-top: var(--space-3);
+}
+
+.post::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--space-4));
+  bottom: calc(-1 * var(--space-6));
+  left: 2.125rem;
+  width: 1rem;
+  background: var(--color-slate-line);
+}
+
+.interface .board {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  padding: var(--space-2) 3.5rem var(--space-2) var(--space-4);
+  background: none;
+  text-align: left;
+  transition: transform var(--motion-calm) var(--ease-arrive);
+}
+
+.board::before,
+.board::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--color-slate-raised);
+  clip-path: polygon(0 0, calc(100% - 2.25rem) 0, 100% 50%, calc(100% - 2.25rem) 100%, 0 100%);
+}
+
+/* The gold edge of the board whose terrain is shown. */
+.board::before {
+  z-index: -3;
+  background: var(--color-gold);
+  opacity: 0;
+  transform: translateX(0.5rem);
+}
+
+.board[data-shown='true'] {
+  transform: translateX(0.75rem);
+}
+
+.board[data-shown='true']::before {
+  opacity: 1;
+}
+
+.interface .board:focus-visible {
+  outline: none;
+}
+
+.board:focus-visible .board-title {
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.2rem;
+}
+
+.board-text,
+.board-best {
+  display: grid;
+}
+
+.board-title {
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.board-line,
+.board-best {
+  color: var(--color-snow-soft);
+  font: 400 var(--text-small) / 1.45 var(--font-body);
+}
+
+.board-title + .board-line {
+  margin-top: var(--space-1);
+  color: var(--color-snow);
+}
+
+.board-best {
+  gap: var(--space-1);
+  justify-items: end;
+}
+
+.briefing-block {
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: center;
+  align-items: start;
+  width: 29rem;
+  padding: var(--space-5);
+  overflow-y: auto;
+  background: var(--color-slate);
+}
+
+.briefing .back {
+  position: absolute;
+  top: var(--space-4);
+}
+
+.briefing h1 {
+  font-size: 4rem;
+  line-height: 0.95;
+}
+
+.briefing h1:focus {
+  outline: none;
+}
+
+.briefing h2 {
+  margin-top: var(--space-3);
+  font-weight: 600;
+  font-size: var(--text-large);
+}
+
+.function-name {
+  color: var(--color-snow-soft);
+}
+
+.briefing-text {
+  max-width: 34ch;
+  font-size: var(--text-large);
+  line-height: 1.4;
+}
+
+.briefing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-4);
+}
+
+.briefing .sign-button {
+  min-width: 11rem;
+}
+
+.shared-result {
+  color: var(--color-gold);
+  font: 600 var(--text-heading) / 1.2 var(--font-heading);
+}
+
+/* Six boards leave little height for the heading on most screens. */
+@media (max-height: 54rem) {
+  .levels .back {
+    margin: 0;
+  }
+
+  .levels h1 {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-heading);
+    line-height: 2.25rem;
+    vertical-align: top;
+  }
+}
+
+/* The medals say enough on a small board. The briefing has the rest. */
+@media (orientation: portrait), (max-height: 32rem) {
+  .board-subject,
+  .board-score {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (orientation: portrait) {
+  .title-block,
+  .levels-block,
+  .briefing-block {
+    --edge: bottom;
+    top: auto;
+    right: 0;
+    width: auto;
+    max-width: none;
+    padding: var(--space-4);
+  }
+
+  .levels-block {
+    padding-right: var(--space-3);
+    padding-left: var(--space-3);
+  }
+
+  .interface .board {
+    padding: var(--space-2) 2.75rem var(--space-2) var(--space-3);
+  }
+
+  .board-title {
+    font-size: var(--text-heading);
+  }
+
+  .interface .post {
+    gap: var(--space-2);
+  }
+
+  .post::before {
+    left: 1.75rem;
+  }
+
+  .briefing-block {
+    max-height: 72svh;
+    justify-content: start;
+  }
+
+  .briefing .back {
+    position: static;
+  }
+
+  .briefing h1 {
+    font-size: 3rem;
+  }
+}
+
+/* Phones held sideways have little height. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .title-block {
+    gap: var(--space-3);
+    max-width: 25rem;
+    padding: var(--space-4);
+  }
+
+  .title p {
+    padding: var(--space-2);
+    font-size: var(--text-body);
+  }
+
+  .title .sign-button {
+    min-height: 3.25rem;
+    font-size: var(--text-heading);
+  }
+
+  .title h1 {
+    font-size: 6rem;
+  }
+
+  .levels-block {
+    width: 30rem;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .interface .post {
+    gap: 0.375rem;
+    margin-top: 0.375rem;
+  }
+
+  .post::before {
+    top: 0;
+  }
+
+  .interface .board {
+    min-height: 3rem;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .board .marker {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .post::before {
+    left: 1.75rem;
+  }
+
+  .board-text {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+
+  .board-title {
+    font-size: var(--text-heading);
+    white-space: nowrap;
+  }
+
+  .briefing-block {
+    justify-content: start;
+    gap: var(--space-2);
+    width: 26rem;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .briefing .back {
+    position: static;
+  }
+
+  .briefing h1 {
+    font-size: var(--text-title);
+  }
+
+  .briefing .trail {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-4);
+  }
+
+  .briefing h2 {
+    margin-top: 0;
+  }
+
+  .briefing-text {
+    max-width: none;
+    font-size: var(--text-body);
+  }
+
+  .briefing-actions {
+    margin-top: var(--space-2);
+  }
+
+  .briefing .sign-button {
+    min-height: 3rem;
+  }
+}

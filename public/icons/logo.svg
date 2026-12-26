@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Downhill</title>
+  <rect width="64" height="64" rx="14" fill="#1c2331"/>
+  <path d="M6,25C27,25 25,53 58,53" fill="none" stroke="#29b6a8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="33.08" cy="23.42" r="10.5" fill="#f3a712"/>
+</svg>

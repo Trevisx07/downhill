@@ -1,0 +1,55 @@
+:root {
+  --color-slate: #1c2331;
+  --color-slate-raised: #283245;
+  --color-slate-line: #4a5670;
+  /* Only 4.3:1 on slate, so keep magma away from small text. */
+  --color-magma: #e4572e;
+  --color-gold: #f3a712;
+  --color-teal: #29b6a8;
+  --color-snow: #f7f7f2;
+  --color-snow-soft: #c3c9d3;
+  /* The colours ski areas print on their trail signs. */
+  --color-trail-green: #1f8a4c;
+  --color-trail-blue: #1f62c4;
+  --color-trail-black: #11151d;
+  --color-bronze: #d08f5a;
+
+  --font-heading: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-number: 'JetBrains Mono', monospace;
+
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-large: 1.25rem;
+  --text-heading: 1.5rem;
+  --text-title: 2.5rem;
+  --text-display: clamp(5rem, 15vw, 11rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+
+  --radius-small: 0.25rem;
+  --radius-large: 0.625rem;
+
+  --touch-target: 2.75rem;
+
+  --motion-quick: 150ms;
+  --motion-calm: 220ms;
+  --motion-lively: 250ms;
+  --ease-arrive: cubic-bezier(0.2, 0, 0, 1);
+  --ease-leave: cubic-bezier(0.4, 0, 1, 1);
+  /* Overshoots a little. For the countdown, the finish and the medals only. */
+  --ease-spring: cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-quick: 0ms;
+    --motion-calm: 0ms;
+    --motion-lively: 0ms;
+  }
+}

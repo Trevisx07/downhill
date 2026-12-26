@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Downhill</title>
+  <path d="M6,25C27,25 25,53 58,53" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="33.08" cy="23.42" r="10.5" fill="currentColor"/>
+</svg>

@@ -1,0 +1,127 @@
+/* Everything else about this panel is shared with the briefing it turns into. */
+.build-block {
+  gap: var(--space-2);
+}
+
+.build h1 {
+  font-size: 4rem;
+  line-height: 0.95;
+}
+
+.build .network-canvas {
+  margin-top: var(--space-2);
+}
+
+.training {
+  color: var(--color-snow-soft);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  min-height: 2.4em;
+  margin-top: var(--space-2);
+  font: 600 var(--text-large) / 1.2 var(--font-heading);
+}
+
+.build-bar {
+  flex: none;
+  width: 100%;
+  height: 0.5rem;
+  background: var(--color-slate-line);
+}
+
+.build-bar::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--color-gold);
+  transform: scaleX(var(--share, 0));
+  transform-origin: left;
+}
+
+.build .plain-button {
+  margin-top: var(--space-2);
+}
+
+@media (orientation: portrait) {
+  .build-block {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    column-gap: var(--space-3);
+    align-items: center;
+  }
+
+  .build-block > * {
+    grid-column: 1 / -1;
+  }
+
+  .build h1 {
+    font-size: 2.5rem;
+  }
+
+  .build .network-canvas {
+    grid-row: 4 / span 2;
+    grid-column: 1;
+  }
+
+  .training,
+  .stage {
+    grid-column: 2;
+  }
+
+  .training {
+    align-self: end;
+  }
+
+  .stage {
+    align-self: start;
+    min-height: 4.8em;
+    margin: 0;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 50rem) {
+  .build .network-canvas {
+    width: min(100%, 36svh);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .build h1 {
+    font-size: var(--text-title);
+  }
+
+  /* Small enough to stand beside the longest title. */
+  .build .trail {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-4);
+    font-size: var(--text-small);
+  }
+
+  .build .trail .marker {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .build-text {
+    font-size: var(--text-small);
+  }
+
+  .stage {
+    min-height: 0;
+    margin: 0;
+  }
+
+  .build .plain-button {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+
+  .build-bar {
+    width: calc(100% - 7rem);
+    margin: var(--space-2) 0;
+  }
+}

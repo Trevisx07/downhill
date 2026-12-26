@@ -1,0 +1,129 @@
+@import '@fontsource/jetbrains-mono/latin-400.css';
+@import '../styles/base.css';
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  gap: var(--space-4);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+canvas {
+  width: 100%;
+  max-width: calc(100svh - 2 * var(--space-4));
+  aspect-ratio: 1;
+  border-radius: var(--radius-large);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+h1 {
+  font-size: var(--text-title);
+}
+
+form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+}
+
+input[type='range'] {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--color-gold);
+}
+
+select,
+input[type='number'] {
+  width: 11rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-slate-line);
+  border-radius: var(--radius-small);
+  background: var(--color-slate-raised);
+  color: inherit;
+  font: inherit;
+}
+
+output,
+.step span,
+input[type='number'],
+td:nth-child(n + 3) {
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--color-gold);
+  color: var(--color-slate);
+  font: 600 var(--text-body) / 1.5 var(--font-body);
+  cursor: pointer;
+  transition: background var(--motion-quick) var(--ease-arrive);
+}
+
+button:hover {
+  background: var(--color-snow);
+}
+
+.step {
+  margin: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+th,
+td {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-slate-line);
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+}
+
+th:nth-child(n + 3),
+td:nth-child(n + 3) {
+  text-align: right;
+}
+
+.badge {
+  display: inline-grid;
+  place-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-snow);
+  color: var(--color-slate);
+  font-weight: 600;
+}
+
+.badge[data-racer='player'] {
+  background: var(--color-gold);
+}
+
+@media (max-width: 56rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

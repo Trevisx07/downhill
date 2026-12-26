@@ -1,0 +1,14 @@
+@import '@fontsource/jetbrains-mono/latin-400.css';
+.stats {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--color-slate);
+  font: 400 var(--text-small) / 1.6 var(--font-number);
+  white-space: pre;
+  pointer-events: none;
+}

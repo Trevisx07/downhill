@@ -1,0 +1,37 @@
+.notice {
+  max-width: 34rem;
+  padding: var(--space-5);
+  border: 0;
+  background: var(--color-slate);
+  color: var(--color-snow);
+}
+
+.notice[open] {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+/* Hides the broken map, where some browsers draw a sad face. */
+.notice::backdrop {
+  background: var(--color-trail-black);
+}
+
+.notice h2 {
+  font-size: var(--text-title);
+}
+
+.notice .sign-button {
+  min-width: 11rem;
+  margin-top: var(--space-3);
+}
+
+/* Stays until the 3D code has arrived. */
+.loading {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-slate-raised);
+  font: 600 var(--text-large) / 1.2 var(--font-heading);
+}

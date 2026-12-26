@@ -1,0 +1,193 @@
+.result-block {
+  --edge: left;
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 34rem;
+  background: var(--color-slate);
+}
+
+.result-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  overflow-y: auto;
+}
+
+.result .marker {
+  width: 2rem;
+  height: 2rem;
+}
+
+.result h1 {
+  font-size: 3.5rem;
+  line-height: 0.95;
+}
+
+.result h1:focus {
+  outline: none;
+}
+
+.result h2 {
+  margin-top: var(--space-2);
+  font-weight: 600;
+  font-size: var(--text-large);
+}
+
+.verdict {
+  max-width: 44ch;
+  font-size: var(--text-large);
+  line-height: 1.4;
+}
+
+.result .medals {
+  margin: var(--space-2) 0;
+}
+
+.result .medals li[data-won='true'] .medal-disc {
+  animation: medal-land var(--motion-lively) var(--ease-spring) both;
+  animation-delay: calc(var(--motion-lively) + var(--turn, 0) * var(--motion-quick));
+}
+
+.result .medals li:nth-child(2) {
+  --turn: 1;
+}
+
+.result .medals li:nth-child(3) {
+  --turn: 2;
+}
+
+@keyframes medal-land {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(-20deg);
+  }
+}
+
+.final-order {
+  --row: 2rem;
+}
+
+.result .chart {
+  flex: none;
+  height: 10rem;
+}
+
+.best {
+  font: 600 var(--text-large) / 1.2 var(--font-heading);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.share h2,
+.share .help {
+  flex-basis: 100%;
+}
+
+.interface .share-button {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.share-link {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2);
+  border: 2px solid var(--color-slate-line);
+  border-radius: var(--radius-small);
+  background: var(--color-slate-raised);
+  color: inherit;
+  font: inherit;
+}
+
+.share-link[hidden] {
+  display: none;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-top: 2px solid var(--color-slate-line);
+}
+
+/* Four choices never fit on one line, so the first gets a line of its own. */
+.result-actions:has(> :nth-child(4)) > .sign-button {
+  flex: 1 0 100%;
+}
+
+.result-actions:has(> :nth-child(4)) > .plain-button {
+  flex: 1;
+}
+
+@media (orientation: portrait) {
+  .result-block {
+    --edge: bottom;
+    inset: 32svh 0 0;
+    width: auto;
+  }
+
+  .result-scroll {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .result h1 {
+    font-size: 2.75rem;
+  }
+
+  .result-actions {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3) max(var(--space-3), env(safe-area-inset-bottom));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) {
+  .result-block {
+    width: 27rem;
+  }
+
+  .result-scroll {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .result h1 {
+    font-size: 2.25rem;
+  }
+
+  .verdict {
+    font-size: var(--text-body);
+  }
+
+  .result-actions {
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .result-actions .sign-button {
+    min-height: var(--touch-target);
+    font-size: var(--text-large);
+  }
+}
+
+@media (max-width: 26rem), (max-height: 32rem) {
+  .result-actions .sign-button {
+    font-size: var(--text-large);
+  }
+
+  .result-actions .plain-button {
+    padding: var(--space-2);
+    font-size: var(--text-body);
+  }
+}

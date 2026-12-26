@@ -1,0 +1,68 @@
+@import './parts.css';
+@import './menu-screens.css';
+@import './build-screen.css';
+@import './race-screen.css';
+@import './network-panel.css';
+@import './result-screen.css';
+
+/* The page under it stays draggable, so only the panels take the pointer. */
+.interface {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  view-transition-name: interface;
+}
+
+.interface [data-cover],
+.interface button,
+.interface dialog {
+  pointer-events: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Only the interface changes between screens. The map behind it keeps moving. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(interface) {
+  animation: screen-leave var(--motion-quick) var(--ease-leave) both;
+}
+
+::view-transition-new(interface) {
+  animation: screen-arrive var(--motion-calm) var(--ease-arrive) both;
+}
+
+@keyframes screen-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
